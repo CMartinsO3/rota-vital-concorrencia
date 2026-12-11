@@ -18,11 +18,19 @@ public class Bolsa {
     }
 
     public boolean reservar(String requisicaoId, LocalDateTime agora) {
+        if (status == StatusBolsa.RESERVADA) {
+            throw new ReservaRecusadaException("Bolsa já reservada");
+        }
         this.status = StatusBolsa.RESERVADA;
         this.requisicaoId = requisicaoId;
         return true;
     }
 
-    public StatusBolsa status() { return status; }
-    public String requisicaoId() { return requisicaoId; }
+    public StatusBolsa status() {
+        return status;
+    }
+
+    public String requisicaoId() {
+        return requisicaoId;
+    }
 }
