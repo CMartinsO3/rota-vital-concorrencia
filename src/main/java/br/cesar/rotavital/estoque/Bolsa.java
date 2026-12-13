@@ -19,7 +19,6 @@ public class Bolsa {
     }
 
     /**
-     * 3 / 13
      * Reserva a bolsa para uma requisição.
      * 
      * @return true se a reserva aconteceu agora; false se a bolsa já estava

@@ -16,32 +16,32 @@ import java.util.List;
  * é o agregado (bolsa.reservar). O synchronized cuida só da concorrência.
  */
 
-    public class EstoqueSincronizado implements Estoque {
-        private final List<Bolsa> bolsas;
-        private final List<String> reservas = new ArrayList<>();
+public class EstoqueSincronizado implements Estoque {
+    private final List<Bolsa> bolsas;
+    private final List<String> reservas = new ArrayList<>();
 
-        public EstoqueSincronizado(int quantidade) {
-            this.bolsas = LoteDeBolsas.criar(quantidade);
+    public EstoqueSincronizado(int quantidade) {
+        this.bolsas = LoteDeBolsas.criar(quantidade);
+    }
+
+    @Override
+    public synchronized boolean reservar(String requisicaoId) {
+        // --- início da seção crítica
+        // Idempotência: se esta requisição já tem bolsa, não pega outra.
+        for (Bolsa bolsa : bolsas) {
+            if (bolsa.jaReservadaPara(requisicaoId)) {
+                return true;
+            }
         }
-
-    @Override 
-    public synchronized boolean reservar(String requisicaoId) { 
-        // --- início da seção crítica 
-        // Idempotência: se esta requisição já tem bolsa, não pega outra. 
-        for (Bolsa bolsa : bolsas) { 
-            if (bolsa.jaReservadaPara(requisicaoId)) { 
-                return true; 
-            } 
-        } 
-        for (Bolsa bolsa : bolsas) { 
-            if (bolsa.disponivel()) { 
-                Thread.yield();                      // mesma "janela" da versão insegura 
-                bolsa.reservar(requisicaoId, LoteDeBolsas.AGORA); 
-                reservas.add(requisicaoId); 
-                return true; 
-            } 
-        }   
-        return false;                                // --- fim da seção crítica 
+        for (Bolsa bolsa : bolsas) {
+            if (bolsa.disponivel()) {
+                Thread.yield(); // mesma "janela" da versão insegura
+                bolsa.reservar(requisicaoId, LoteDeBolsas.AGORA);
+                reservas.add(requisicaoId);
+                return true;
+            }
+        }
+        return false; // --- fim da seção crítica
     }
 
     @Override
