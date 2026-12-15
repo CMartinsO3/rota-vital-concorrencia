@@ -4,6 +4,8 @@ Segunda Chamada de Infraestrutura de Software (ADS, CESAR School, 2026.2).
 
 **Integrantes:** Caio Martins Oliveira e Helamã Leoni de Lima Procidio
 
+**Vídeo da apresentação:** https://youtu.be/Km6USOlbjdE
+
 Cenário: o hemocentro tem **10 bolsas O-**. Num pico, **8 hospitais** pedem ao mesmo
 tempo, **25 vezes cada**. Uma bolsa só pode ser reservada uma vez, o estoque nunca
 fica negativo e, no fim, existem exatamente 10 reservas.
